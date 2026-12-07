@@ -1,2 +1,2 @@
-# fundaprofaces
-inventario
+# estadística 
+proyecto 
