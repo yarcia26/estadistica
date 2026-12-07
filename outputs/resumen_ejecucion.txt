@@ -1,0 +1,49 @@
+Laboratorio de confiabilidad de un servicio
+Semilla: 701 | Repeticiones Monte Carlo: 20 000
+Versiones del entorno:
+  Python: 3.14.2
+  NumPy: 2.5.5
+  SciPy: 1.18.1
+  Pandas: 3.1.2
+
+Proyecto A: medias, errores estándar y cola
+  Poblacion   n     B  media_empirica  media_teorica  ee_empirico  ee_teorico  P_U_mayor_2_simulada      EE_MC  P_U_mayor_2_normal  P_U_mayor_2_gamma_exacta
+     Normal   5 20000         100.006            100      8.80531     8.94427                0.0209 0.00101151           0.0227501                       NaN
+Exponencial   5 20000         100.282            100       44.532     44.7214                0.0423 0.00142321           0.0227501                 0.0409762
+     Normal  25 20000         99.9974            100      3.99504           4               0.02225 0.00104295           0.0227501                       NaN
+Exponencial  25 20000         99.9368            100      19.9191          20                0.0316 0.00123696           0.0227501                 0.0323741
+     Normal 100 20000         99.9988            100       1.9939           2                0.0224 0.00104638           0.0227501                       NaN
+Exponencial 100 20000         100.036            100      9.96296          10               0.02715 0.00114919           0.0227501                 0.0278637
+
+Proyecto B: cuantiles de pivotes
+Pivote  cuantil_0.95_simulado  cuantil_0.95_teorico  media_simulada  media_teorica
+     Q                16.7654                16.919          8.9511              9
+     T                1.86175               1.83311     -0.00258336              0
+     F                2.66021               2.64579         1.15968        1.16667
+
+Proyecto B: diferencia de medias y ortogonalidad
+ media_D_teorica  varianza_D_teorica  correlacion_media_varianza_A  P_D_mayor_0_simulada     EE_MC  P_D_mayor_0_teorica     B
+              -4                  55                   0.000638801                0.2934 0.0032196             0.294819 20000
+
+Proyecto C: colas binomiales
+   p   n   k   np  npq  binomial_exacta  normal_sin_correccion  normal_con_correccion  simulacion_MC      EE_MC  error_abs_sin_correccion  error_abs_con_correccion  criterio_Wackerly
+0.02  25   2  0.5 0.49        0.0886451              0.0160623              0.0765637         0.0894 0.00201752                 0.0725828                 0.0120814              False
+0.02 100   4    2 1.96         0.141038              0.0765637               0.141988         0.1411 0.00246161                 0.0644747               0.000949949              False
+0.02 500  14   10  9.8         0.133321               0.100668               0.131776        0.13595 0.00242351                 0.0326526                0.00154456               True
+ 0.1  25   4  2.5 2.25         0.236409               0.158655               0.252493        0.23475 0.00299702                 0.0777534                 0.0160839              False
+ 0.1 100  13   10    9         0.198179               0.158655               0.202328         0.1995 0.00282577                 0.0395236                0.00414949               True
+ 0.1 500  57   50   45         0.165853               0.148359               0.166282        0.16665 0.00263513                  0.017494               0.000429118               True
+ 0.5  25  15 12.5 6.25         0.212178               0.158655               0.211855        0.21075 0.00288387                 0.0535229               0.000322712               True
+ 0.5 100  55   50   25         0.184101               0.158655                0.18406         0.1846 0.00274338                 0.0254456               4.06833e-05               True
+ 0.5 500 262  250  125         0.151834               0.141565               0.151836         0.1549 0.00255838                 0.0102682               2.23458e-06               True
+
+Diseño de muestra: z_0.975=1.95996398, n mínimo calculado=97.
+
+Validación Monte Carlo del diseño (n=96 vs n=97)
+ n  probabilidad_simulada      EE_MC  probabilidad_teorica  cumple_0.95_simulacion
+96                  0.948 0.00156997              0.949956                       0
+97                 0.9515 0.00151901              0.951135                       1
+
+El backend gráfico 'agg' no admite ventanas. Las figuras están guardadas en /workspaces/estadistica/outputs/figuras.
+
+Ejecución completada. Resumen guardado en outputs/resumen_ejecucion.txt.
